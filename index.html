@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeckO'ra – Premium WPC Surfaces | Sumkesh Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --espresso: #1C110A;
+    --teak: #7B4F2E;
+    --cedar: #B07B52;
+    --sand: #F5EFE6;
+    --cream: #FBF8F4;
+    --forest: #2D4A35;
+    --sage: #4E7055;
+    --stone: #8C8178;
+    --rule: rgba(28,17,10,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--espresso);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    border-bottom: 0.5px solid var(--rule);
+    background: var(--cream);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .brand-mark {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--espresso);
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--stone);
+    font-weight: 400;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+  }
+  nav ul li a {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--stone);
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--espresso); }
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--teak);
+    color: var(--teak) !important;
+    border-radius: 2px;
+    transition: all 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--teak); color: #fff !important; }
+
+  /* ——— HERO ——— */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem;
+    border-right: 0.5px solid var(--rule);
+  }
+  .hero-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+    color: var(--espresso);
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--teak);
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--stone);
+    max-width: 38ch;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .btn-primary {
+    background: var(--espresso);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-weight: 500;
+  }
+  .btn-text {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teak);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid var(--cedar);
+    padding-bottom: 1px;
+  }
+  .hero-visual {
+    background: var(--sand);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual-pattern {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    padding: 3px;
+    opacity: 0.55;
+  }
+  .plank-strip {
+    background: var(--cedar);
+    border-radius: 1px;
+  }
+  .plank-strip:nth-child(2n) { background: var(--teak); }
+  .plank-strip:nth-child(3n) { background: #C49A6C; }
+  .plank-strip:nth-child(4n) { background: #8B5E3C; }
+  .hero-stat-row {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: rgba(251,248,244,0.92);
+    border: 0.5px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.5rem;
+  }
+  .hero-stat {
+    text-align: center;
+    padding: 0 1rem;
+  }
+  .hero-stat + .hero-stat {
+    border-left: 0.5px solid var(--rule);
+  }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--espresso);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .hero-stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  /* ——— SECTION SHARED ——— */
+  section { padding: 5rem 4rem; }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 0.9rem;
+    color: var(--stone);
+    max-width: 52ch;
+    line-height: 1.8;
+  }
+  hr.rule { border: none; border-top: 0.5px solid var(--rule); }
+
+  /* ——— WHAT IS WPC ——— */
+  .wpc-section {
+    background: var(--espresso);
+    color: #fff;
+  }
+  .wpc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .wpc-section .section-label { color: var(--cedar); }
+  .wpc-section .section-title { color: #fff; }
+  .wpc-section .section-desc { color: rgba(255,255,255,0.6); max-width: 44ch; }
+  .composition-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .comp-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .comp-bar-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    width: 7rem;
+    flex-shrink: 0;
+  }
+  .comp-bar-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .comp-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--cedar);
+  }
+  .comp-bar-pct {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--cedar);
+    width: 3rem;
+    text-align: right;
+  }
+  .reach-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.6rem 1rem;
+    border-radius: 2px;
+    margin-top: 2rem;
+  }
+  .reach-dot {
+    width: 8px; height: 8px;
+    background: #4CAF50;
+    border-radius: 50%;
+  }
+  .reach-badge span {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ——— PRODUCT RANGE ——— */
+  .range-section { background: var(--sand); }
+  .range-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 0.5px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .spec-card {
+    background: var(--cream);
+    padding: 1.75rem 1.5rem;
+  }
+  .spec-icon {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    color: var(--teak);
+    font-style: normal;
+  }
+  .spec-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 0.5rem;
+  }
+  .spec-value {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--espresso);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .color-swatches {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .swatch {
+    text-align: center;
+  }
+  .swatch-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin: 0 auto 0.5rem;
+    border: 1px solid var(--rule);
+  }
+  .swatch-name {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .swatch-brown { background: #5C3317; }
+  .swatch-cedar { background: #9B5A2D; }
+  .swatch-redwood { background: #7B2D2D; }
+  .swatch-custom {
+    background: repeating-linear-gradient(
+      45deg,
+      #ccc 0, #ccc 4px, #eee 4px, #eee 8px
+    );
+  }
+
+  /* ——— APPLICATIONS ——— */
+  .app-section {}
+  .app-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border: 0.5px solid var(--rule);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .app-card {
+    padding: 2rem;
+    border-right: 0.5px solid var(--rule);
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .app-card:nth-child(2n) { border-right: none; }
+  .app-card:nth-child(n+3) { border-bottom: none; }
+  .app-type {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cedar);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .app-name {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 0.5rem;
+  }
+  .app-uses {
+    font-size: 0.82rem;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* ——— FEATURES ——— */
+  .features-section { background: var(--sand); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .feature-item {
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--cedar);
+  }
+  .feature-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--espresso);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .feature-desc {
+    font-size: 0.8rem;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  /* ——— CTA BAND ——— */
+  .cta-band {
+    background: var(--forest);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 4rem;
+  }
+  .cta-band .section-label { color: rgba(255,255,255,0.5); }
+  .cta-band .section-title { color: #fff; font-size: 2rem; margin-bottom: 0; }
+  .cta-band .section-desc { color: rgba(255,255,255,0.6); max-width: 44ch; margin-top: 0.75rem; }
+  .btn-light {
+    background: #fff;
+    color: var(--forest);
+    padding: 1rem 2.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ——— FOOTER ——— */
+  footer {
+    padding: 2.5rem 4rem;
+    border-top: 0.5px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-note {
+    font-size: 0.75rem;
+    color: var(--stone);
+    letter-spacing: 0.05em;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--espresso);
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-copy { padding: 3rem 1.5rem; }
+    .hero-visual { display: none; }
+    section { padding: 3rem 1.5rem; }
+    .wpc-grid, .range-header, .app-header { grid-template-columns: 1fr; gap: 2.5rem; }
+    .spec-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .app-grid { grid-template-columns: 1fr; }
+    .app-card:nth-child(n) { border-right: none; border-bottom: 0.5px solid var(--rule); }
+    .app-card:last-child { border-bottom: none; }
+    .cta-band { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand-mark">
+    <span class="brand-name">DeckO'ra</span>
+    <span class="brand-sub">by Sumkesh Group</span>
+  </div>
+  <ul>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#applications">Applications</a></li>
+    <li><a href="#features">Why WPC</a></li>
+    <li><a href="#contact" class="nav-cta">Get Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-copy">
+    <p class="hero-label">Premium WPC Surfaces</p>
+    <h1 class="hero-headline">
+      Where <em>Nature</em><br>Meets<br>Engineered<br>Permanence.
+    </h1>
+    <p class="hero-desc">
+      DeckO'ra brings you imported WPC planks that carry the warmth of wood grain with none of its vulnerabilities — built for India's climate, designed for lasting beauty.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Range</a>
+      <a href="#contact" class="btn-text">Request a Sample</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-pattern">
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+      <div class="plank-strip"></div><div class="plank-strip"></div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <span class="hero-stat-num">240</span>
+        <span class="hero-stat-label">SVHC-Free</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">EU</span>
+        <span class="hero-stat-label">REACH Certified</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">2–3</span>
+        <span class="hero-stat-label">Days, Port Stock</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- WHAT IS WPC -->
+<section class="wpc-section" id="features">
+  <div class="wpc-grid">
+    <div>
+      <p class="section-label">Material Science</p>
+      <h2 class="section-title">Engineered from earth.<br>Built to outlast it.</h2>
+      <p class="section-desc">
+        WPC — Wood Plastic Composite — is a precision-engineered hybrid that replaces conventional timber across architectural applications. No warping. No termites. No seasonal maintenance.
+      </p>
+      <div class="reach-badge">
+        <span class="reach-dot"></span>
+        <span>EU REACH Compliant · Intertek Certified · Report No. 240329001SHF-001</span>
+      </div>
+    </div>
+    <div>
+      <div class="composition-bars">
+        <div class="comp-bar-row">
+          <span class="comp-bar-label">Wood Fibre</span>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:60%"></div></div>
+          <span class="comp-bar-pct">60%</span>
+        </div>
+        <div class="comp-bar-row">
+          <span class="comp-bar-label">HDPE</span>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:30%; background:#C49A6C;"></div></div>
+          <span class="comp-bar-pct" style="color:#C49A6C;">30%</span>
+        </div>
+        <div class="comp-bar-row">
+          <span class="comp-bar-label">Additives</span>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:10%; background:rgba(255,255,255,0.35);"></div></div>
+          <span class="comp-bar-pct" style="color:rgba(255,255,255,0.45);">10%</span>
+        </div>
+      </div>
+      <p style="font-size:0.72rem; color:rgba(255,255,255,0.35); margin-top:1.25rem; letter-spacing:0.05em;">
+        Additives include UV stabilisers, bonding agents &amp; colour pigments.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT RANGE -->
+<section class="range-section" id="products">
+  <div class="range-header">
+    <div>
+      <p class="section-label">Product Range</p>
+      <h2 class="section-title">Stocked in Chennai.<br>Ready in 2–3 days.</h2>
+    </div>
+    <p class="section-desc">
+      Unlike competitors relying on 10–15 day lead times, DeckO'ra's Chennai port inventory moves fast. Multiple profiles, finishes, and shades — delivered when your project demands it.
+    </p>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec-card">
+      <span class="spec-icon">&#9633;</span>
+      <p class="spec-title">Width Range</p>
+      <p class="spec-value">120 mm — 150 mm</p>
+    </div>
+    <div class="spec-card">
+      <span class="spec-icon">&#9644;</span>
+      <p class="spec-title">Thickness</p>
+      <p class="spec-value">10 mm — 25 mm</p>
+    </div>
+    <div class="spec-card">
+      <span class="spec-icon">&#9135;</span>
+      <p class="spec-title">Standard Length</p>
+      <p class="spec-value">2900 mm</p>
+    </div>
+    <div class="spec-card">
+      <span class="spec-icon">&#9671;</span>
+      <p class="spec-title">Surface Finish</p>
+      <p class="spec-value">Wood Grain / Grooved / Matte Non-Slip</p>
+    </div>
+    <div class="spec-card">
+      <span class="spec-icon">&#9632;</span>
+      <p class="spec-title">Standard Shades</p>
+      <p class="spec-value">Brown · Cedar · Redwood</p>
+    </div>
+    <div class="spec-card">
+      <span class="spec-icon">&#9651;</span>
+      <p class="spec-title">Custom Sizes</p>
+      <p class="spec-value">Available (MOQ 20 Tons)</p>
+    </div>
+  </div>
+
+  <div class="color-swatches" style="margin-top:2.5rem; align-items:center;">
+    <p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--stone); margin-right:1rem;">Shades</p>
+    <div class="swatch">
+      <div class="swatch-circle swatch-brown"></div>
+      <p class="swatch-name">Brown</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-circle swatch-cedar"></div>
+      <p class="swatch-name">Cedar</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-circle swatch-redwood"></div>
+      <p class="swatch-name">Redwood</p>
+    </div>
+    <div class="swatch">
+      <div class="swatch-circle swatch-custom"></div>
+      <p class="swatch-name">On Request</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="applications">
+  <div class="app-header">
+    <div>
+      <p class="section-label">Applications</p>
+      <h2 class="section-title">From the gate to<br>the garden ceiling.</h2>
+    </div>
+    <p class="section-desc">
+      DeckO'ra WPC planks are trusted by architects, fabricators, and builders across residential, commercial, and institutional projects — indoors and out.
+    </p>
+  </div>
+
+  <div class="app-grid">
+    <div class="app-card">
+      <p class="app-type">Interior</p>
+      <p class="app-name">Wall & Partition Cladding</p>
+      <p class="app-uses">Interior wall panels, false ceilings, partition systems, modular furniture panels</p>
+    </div>
+    <div class="app-card">
+      <p class="app-type">Exterior</p>
+      <p class="app-name">Gates & Facades</p>
+      <p class="app-uses">Main doors, gate cladding, building facades, entryway panels</p>
+    </div>
+    <div class="app-card">
+      <p class="app-type">Outdoor Living</p>
+      <p class="app-name">Decking & Pergolas</p>
+      <p class="app-uses">Garden decking, pergola cladding, balcony railings, fencing</p>
+    </div>
+    <div class="app-card">
+      <p class="app-type">Commercial</p>
+      <p class="app-name">Shopfronts & Institutions</p>
+      <p class="app-uses">Retail shopfront redesigns, apartment cladding, villa fencing, institutional door panels</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <p class="section-label">Why DeckO'ra</p>
+  <h2 class="section-title">Engineered advantages,<br>built into every plank.</h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <p class="feature-name">Waterproof &amp; Termite-Proof</p>
+      <p class="feature-desc">HDPE core makes every plank fully impervious to moisture, rot, and termite damage — permanently.</p>
+    </div>
+    <div class="feature-item">
+      <p class="feature-name">UV & Fade Resistant</p>
+      <p class="feature-desc">UV stabiliser additives prevent colour fading even under India's intense outdoor sun exposure.</p>
+    </div>
+    <div class="feature-item">
+      <p class="feature-name">Zero Maintenance</p>
+      <p class="feature-desc">No painting, polishing, or oiling — ever. A clean wipe is all DeckO'ra surfaces require.</p>
+    </div>
+    <div class="feature-item">
+      <p class="feature-name">Structurally Stable</p>
+      <p class="feature-desc">Anti-crack, anti-warp, and anti-slip by design. Performs uniformly across heat, rain, and humidity.</p>
+    </div>
+    <div class="feature-item" style="grid-column: span 2;">
+      <p class="feature-name">Sustainably Sourced</p>
+      <p class="feature-desc">60% wood fibre from sawdust — an industrial by-product. DeckO'ra eliminates the need for virgin timber, reducing deforestation without compromising on finish or strength.</p>
+    </div>
+    <div class="feature-item" style="grid-column: span 2;">
+      <p class="feature-name">EU REACH Certified — 240 SVHCs Tested</p>
+      <p class="feature-desc">Every batch tested against all 240 Substances of Very High Concern under EU REACH Regulation (EC) No 1907/2006. Certified by Intertek (Report No. 240329001SHF-001, April 2024). Zero harmful substances detected.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band" id="contact">
+  <div>
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-title">Ready to specify DeckO'ra?</h2>
+    <p class="section-desc">Request samples, pricing, or technical data sheets. Our team responds within one business day.</p>
+  </div>
+  <a href="mailto:info@sumkeshgroup.com" class="btn-light">Request a Quote</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <p class="footer-note">© 2024 Sumkesh Trading Pvt Ltd. All rights reserved.</p>
+    <p class="footer-note" style="margin-top:0.25rem;">Chennai, Tamil Nadu, India &nbsp;·&nbsp; Importers & Distributors</p>
+  </div>
+  <p class="footer-brand">DeckO'ra</p>
+</footer>
+
+</body>
+</html>
